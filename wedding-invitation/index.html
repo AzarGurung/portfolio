@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#4a0c17" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="सादर-निमन्त्रणा | सृष्टि र अनमोलको शुभविवाह" />
-<meta property="og:description" content="२०८३ फाल्गुण ३ गते, सोमबार · पोखरा ईभेन्ट सेन्टर, पोखरा" />
+<meta property="og:title" content="सादर-निमन्त्रणा | Srishti & Anmol" />
+<meta property="og:description" content="शुभविवाह · २०८३ फाल्गुण ३ गते, सोमबार · Monday, 15 February 2027 · Pokhara" />
 <meta property="og:url" content="https://ajargurung.me/wedding-invitation" />
 <meta property="og:locale" content="ne_NP" />
 <meta property="og:image" content="https://ajargurung.me/wedding-invitation/preview.jpg" />
@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Mukta:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
   --maroon:#5a0f1c;
@@ -39,7 +39,13 @@
   --display:'Rozha One', 'Tiro Devanagari Sanskrit', serif;
   --serif:'Tiro Devanagari Sanskrit', serif;
   --sans:'Mukta', system-ui, sans-serif;
+  --en:'Cormorant Garamond', Georgia, serif;
+  --en-script:'Great Vibes', cursive;
 }
+/* subtle English companion text */
+.en{display:block;font-family:var(--en);font-style:italic;font-weight:400;letter-spacing:.3px;opacity:.85}
+.en-caps{display:block;font-family:var(--en);font-style:normal;font-weight:500;font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.8}
+.en-script{display:block;font-family:var(--en-script);font-weight:400;line-height:1.1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
@@ -64,9 +70,18 @@ a{color:inherit}
 }
 #intro.gone{opacity:0;visibility:hidden}
 .intro-pattern{
-  position:absolute;inset:0;opacity:.12;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ecd59b' stroke-width='.8'%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M40 18 L44 36 L62 40 L44 44 L40 62 L36 44 L18 40 L36 36 Z'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='80' cy='0' r='6'/%3E%3Ccircle cx='0' cy='80' r='6'/%3E%3Ccircle cx='80' cy='80' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;
+  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,.35) 0%, #000 75%);
+          mask-image:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,.35) 0%, #000 75%);
 }
+.intro-frame{position:absolute;inset:14px;border:1px solid rgba(201,162,74,.55);pointer-events:none}
+.intro-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.25)}
+.intro-frame i{position:absolute;width:56px;height:56px;color:var(--gold)}
+.intro-frame i:nth-child(1){top:-1px;left:-1px}
+.intro-frame i:nth-child(2){top:-1px;right:-1px;transform:scaleX(-1)}
+.intro-frame i:nth-child(3){bottom:-1px;left:-1px;transform:scaleY(-1)}
+.intro-frame i:nth-child(4){bottom:-1px;right:-1px;transform:scale(-1,-1)}
+.intro-frame svg{width:100%;height:100%;display:block}
 .intro-om{font-family:var(--serif);color:var(--gold);font-size:15px;margin-bottom:22px;position:relative}
 .intro-to{
   font-family:var(--serif);
@@ -86,6 +101,7 @@ a{color:inherit}
   transition:transform 1.1s cubic-bezier(.2,.8,.2,1);z-index:2;
 }
 .env-card .mono{font-family:var(--display);font-size:clamp(26px,8vw,34px);color:var(--red);line-height:1.3}
+.env-card small.en-script{font-family:var(--en-script)}
 .env-card small{font-family:var(--sans);font-size:12px;color:var(--gold-deep);margin-top:2px}
 .env-front{position:absolute;inset:0;z-index:3;pointer-events:none}
 .env-front svg{width:100%;height:100%;display:block}
@@ -103,7 +119,7 @@ a{color:inherit}
 .seal-half.l{clip-path:polygon(0 0,52% 0,46% 35%,55% 60%,47% 100%,0 100%)}
 .seal-half.r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,55% 60%,46% 35%)}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.tap-hint{margin-top:44px;color:var(--gold);font-size:14px;position:relative;animation:fadeBlink 2.2s ease-in-out infinite}
+.tap-hint{text-align:center;margin-top:44px;color:var(--gold-light);font-family:var(--en);font-style:italic;font-size:20px;letter-spacing:1px;position:relative;animation:fadeBlink 2.2s ease-in-out infinite}
 @keyframes fadeBlink{0%,100%{opacity:.5}50%{opacity:1}}
 .opening .seal{animation:none}
 .opening .seal-half.l{transform:translate(-40px,30px) rotate(-35deg);opacity:0}
@@ -125,7 +141,7 @@ main{max-width:480px;margin:0 auto;background:var(--ivory);min-height:100vh;posi
 
 /* hero */
 .hero{
-  min-height:100svh;padding-top:64px;padding-bottom:84px;
+  min-height:100svh;padding-top:64px;padding-bottom:120px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 30%, #fffaf0 0%, var(--ivory) 60%, var(--ivory-deep) 100%);
   overflow:hidden;
@@ -180,6 +196,9 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;color:var(--maroon)
 .event h3{font-family:var(--display);font-weight:400;font-size:26px;color:var(--maroon);line-height:1.35}
 .rows{margin-top:14px;display:flex;flex-direction:column;gap:12px;position:relative}
 .row{font-size:16px;line-height:1.6;color:var(--ink)}
+.row .en{font-size:16px;color:var(--ink-soft)}
+.row b i{font-family:var(--en);font-size:14px;letter-spacing:.3px}
+.request b i{font-family:var(--en);font-size:15px}
 .row b{display:block;font-weight:500;font-size:13.5px;color:var(--gold-deep)}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;position:relative}
 .btn{
@@ -218,7 +237,37 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
 
 <!-- ================= ENVELOPE INTRO ================= -->
 <div id="intro" aria-label="निमन्त्रणा खाम">
-  <div class="intro-pattern"></div>
+  <svg class="intro-pattern" aria-hidden="true">
+    <defs>
+      <pattern id="royal" width="120" height="120" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#ecd59b" stroke-width=".9">
+          <path d="M60 0C80 20 80 40 60 60S40 100 60 120M60 0C40 20 40 40 60 60S80 100 60 120"/>
+          <path d="M0 -60C20 -40 20 -20 0 0S-20 40 0 60M0 -60C-20 -40 -20 -20 0 0S20 40 0 60"/>
+          <path d="M0 60C20 80 20 100 0 120S-20 160 0 180M0 60C-20 80 -20 100 0 120S20 160 0 180"/>
+          <path d="M120 -60C140 -40 140 -20 120 0S100 40 120 60M120 -60C100 -40 100 -20 120 0S140 40 120 60"/>
+          <path d="M120 60C140 80 140 100 120 120S100 160 120 180M120 60C100 80 100 100 120 120S140 160 120 180"/>
+        </g>
+        <g id="bud" fill="#ecd59b" opacity=".9">
+          <path d="M60 20c3 4 3 8 0 10-3-2-3-6 0-10z"/><path d="M60 40c3-4 3-8 0-10-3 2-3 6 0 10z"/>
+          <path d="M50 30c4-3 8-3 10 0-2 3-6 3-10 0z"/><path d="M70 30c-4-3-8-3-10 0 2 3 6 3 10 0z"/>
+          <circle cx="60" cy="30" r="1.6"/>
+        </g>
+        <use href="#bud" y="60"/><use href="#bud" x="-60"/><use href="#bud" x="-60" y="60"/><use href="#bud" x="60"/><use href="#bud" x="60" y="60"/>
+        <g id="rose" fill="none" stroke="#ecd59b" stroke-width=".8">
+          <circle cx="30" cy="0" r="9"/><circle cx="30" cy="0" r="3" fill="#ecd59b"/>
+          <path d="M30 -9v18M21 0h18M23.6 -6.4l12.8 12.8M36.4 -6.4l-12.8 12.8" opacity=".7"/>
+        </g>
+        <use href="#rose" x="60" y="60"/><use href="#rose" y="120"/><use href="#rose" x="60" y="-60"/>
+        <g fill="#ecd59b"><circle cx="60" cy="0" r="2"/><circle cx="60" cy="60" r="2"/><circle cx="60" cy="120" r="2"/><circle cx="0" cy="60" r="2"/><circle cx="120" cy="60" r="2"/><circle cx="0" cy="0" r="2"/><circle cx="120" cy="0" r="2"/><circle cx="0" cy="120" r="2"/><circle cx="120" cy="120" r="2"/></g>
+      </pattern>
+      <symbol id="frameCorner" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M1 1h30M1 1v30"/><path d="M1 1c14 2 20 10 16 16-6 4-14-2-16-16z" fill="rgba(201,162,74,.25)"/>
+        <circle cx="17" cy="17" r="2.5" fill="currentColor"/><path d="M17 17c10 1 16 7 18 16M17 17c1 10 7 16 16 18" opacity=".8"/>
+      </g></symbol>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#royal)"/>
+  </svg>
+  <div class="intro-frame" aria-hidden="true"><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i></div>
   <p class="intro-om">॥ ॐ श्री गणेशाय नमः ॥</p>
   <p class="intro-to" id="introTo">सादर-निमन्त्रणा</p>
 
@@ -248,7 +297,7 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
     </button>
   </div>
 
-  <p class="tap-hint">खोल्न छापमा थिच्नुहोस्</p>
+  <p class="tap-hint">Click to open</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -304,15 +353,15 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
       <span>मंगलम् भगवान विष्णु</span><span>मंगलम् गरुडध्वजः</span>
       <span>मंगलम् पुण्डरीकाक्ष</span><span>मंगलाय तनोहरि</span>
     </div>
-    <h1 class="title reveal">सादर-निमन्त्रणा</h1>
-    <p class="who reveal"><small>डा. सुश्री</small>सृष्टि गुरुङ</p>
-    <p class="weds reveal">र</p>
-    <p class="who reveal"><small>सेनानी श्री</small>अनमोल गुरुङ</p>
+    <h1 class="title reveal">सादर-निमन्त्रणा<span class="en-caps" style="color:var(--gold-deep);margin-top:4px;font-size:12px">A warm invitation</span></h1>
+    <p class="who reveal"><small>डा. सुश्री</small>सृष्टि गुरुङ<span class="en-script" style="font-size:30px;color:var(--gold-deep)">Dr. Srishti Gurung</span></p>
+    <p class="weds reveal">र <span style="font-family:var(--en);font-style:italic">&amp;</span></p>
+    <p class="who reveal"><small>सेनानी श्री</small>अनमोल गुरुङ<span class="en-script" style="font-size:30px;color:var(--gold-deep)">Anmol Gurung</span></p>
     <div class="divider reveal">✦</div>
-    <p class="shubh reveal">शुभविवाह</p>
-    <p class="hero-date reveal">२०८३ फाल्गुण ३ गते, सोमबार</p>
+    <p class="shubh reveal">शुभविवाह<span class="en-caps" style="color:var(--gold-deep);font-size:11px">The Wedding Celebration</span></p>
+    <p class="hero-date reveal">२०८३ फाल्गुण ३ गते, सोमबार<em class="en" style="font-size:18px;color:var(--ink-soft)">Monday, 15 February 2027</em></p>
     <p class="hero-place reveal">पोखरा ईभेन्ट सेन्टर, पोखरा</p>
-    <div class="scroll-cue">तल सार्नुहोस्<i></i></div>
+    <div class="scroll-cue">तल सार्नुहोस् · <span style="font-family:var(--en);font-style:italic">scroll</span><i></i></div>
   </section>
 
   <!-- Formal invitation (as printed on the card) -->
@@ -327,12 +376,14 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
     <p class="reveal" style="margin-top:10px">को साथ सु-सम्पन्न हुने</p>
     <p class="big reveal">शुभविवाह</p>
     <p class="reveal">को पावन अवसरमा आयोजित प्रिति भोजमा सहभागी हुनु भई वरवधुलाई आशीर्वाद प्रदान गरिदिनु हुन सादर निमन्त्रणा गर्दछौं ।</p>
+    <div class="divider reveal" style="margin:26px auto 18px">✦</div>
+    <p class="reveal en" style="font-size:18px;line-height:1.6;color:var(--gold-light)">With the blessings of our ancestors, we joyfully invite you to the wedding feast of our eldest daughter, Dr. Srishti Gurung, and Anmol Gurung, and to shower the couple with your blessings.</p>
   </section>
 
   <!-- Countdown -->
   <section class="frame">
     <h2 class="reveal">शुभ घडी आउन बाँकी</h2>
-    <p class="sub reveal">२०८३ फाल्गुण ३ गते, बिहान १०:३० बजे</p>
+    <p class="sub reveal">२०८३ फाल्गुण ३ गते, बिहान १०:३० बजे<em class="en" style="font-size:16px;margin-top:2px">Counting down to the big day</em></p>
     <div class="countdown reveal" id="countdown">
       <div class="cd-box"><div class="cd-num" id="cdD">०</div><div class="cd-lbl">दिन</div></div>
       <div class="cd-box"><div class="cd-num" id="cdH">०</div><div class="cd-lbl">घण्टा</div></div>
@@ -346,21 +397,22 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
     <article class="event reveal">
       <svg class="event-icon" aria-hidden="true"><use href="#lotus"/></svg>
       <h3>वैवाहिक कार्यक्रम</h3>
+      <span class="en-caps" style="color:var(--gold-deep);margin-top:2px">Wedding Programme</span>
       <div class="rows">
-        <p class="row"><b>मितिः</b>२०८३ फाल्गुण ३ गते, सोमबार</p>
-        <p class="row"><b>समयः</b>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म</p>
-        <p class="row"><b>बरियात स्वागतः</b>२०८३ फाल्गुण ३ गते, सोमबार</p>
-        <p class="row"><b>स्थानः</b>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा</p>
-        <p class="row"><b>फोनः</b><a href="tel:+97761591991">०६१-५९१९९१</a></p>
+        <p class="row"><b>मितिः · <i>Date</i></b>२०८३ फाल्गुण ३ गते, सोमबार<em class="en">Monday, 15 February 2027</em></p>
+        <p class="row"><b>समयः · <i>Time</i></b>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म<em class="en">10:30 AM to 4:00 PM</em></p>
+        <p class="row"><b>बरियात स्वागतः · <i>Baraat welcome</i></b>२०८३ फाल्गुण ३ गते, सोमबार<em class="en">Monday, 15 February 2027</em></p>
+        <p class="row"><b>स्थानः · <i>Venue</i></b>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा<em class="en">Pokhara Event Center, Bulaudi, Lakeside, Pokhara</em></p>
+        <p class="row"><b>फोनः · <i>Phone</i></b><a href="tel:+97761591991">०६१-५९१९९१</a></p>
       </div>
       <div class="actions">
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pokhara%20Event%20Center%2C%20Lakeside%2C%20Pokhara">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          नक्सा हेर्नुहोस्
+          नक्सा · <span style="font-family:var(--en);font-style:italic;font-size:16px">Map</span>
         </a>
         <a class="btn" target="_blank" rel="noopener" id="calBtn" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-          क्यालेन्डरमा राख्नुहोस्
+          क्यालेन्डर · <span style="font-family:var(--en);font-style:italic;font-size:16px">Calendar</span>
         </a>
       </div>
     </article>
@@ -368,7 +420,7 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
 
   <!-- Request -->
   <section class="frame request">
-    <p class="reveal"><b>हार्दिक अनुरोधः</b>कृपया फूल, खादा तथा उपहार नल्याउनु होला ।</p>
+    <p class="reveal"><b>हार्दिक अनुरोधः · <i>A heartfelt request</i></b>कृपया फूल, खादा तथा उपहार नल्याउनु होला ।<em class="en" style="font-size:17px;color:var(--ink-soft);margin-top:4px">Kindly, no flowers, khada or gifts.</em></p>
   </section>
 
   <!-- Footer -->
@@ -376,17 +428,19 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
     <div class="foot-grid">
       <div class="foot-block reveal">
         <b>प्रार्थी</b>
+        <span class="en-caps" style="color:var(--gold);margin:-2px 0 8px">With love</span>
         <p>पिता श्री जगन बहादुर गुरुङ<br>माता श्रीमती जमुना गुरुङ</p>
       </div>
       <div class="divider reveal" style="margin:0 auto">✦</div>
       <div class="foot-block reveal">
         <b>असमर्थताको लागिः</b>
+        <span class="en-caps" style="color:var(--gold);margin:-2px 0 8px">If you are unable to attend</span>
         <p>शिरिषः <a href="tel:+9779769211309">९७६९२११३०९</a><br>सिमान्तः <a href="tel:+9779765625301">९७६५६२५३०१</a></p>
       </div>
     </div>
     <button class="btn reveal" id="shareBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-      निमन्त्रणा सेयर गर्नुहोस्
+      सेयर गर्नुहोस् · <span style="font-family:var(--en);font-style:italic;font-size:16px">Share</span>
     </button>
     <p class="made">ajargurung.me</p>
   </footer>
