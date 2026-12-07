@@ -417,43 +417,116 @@ function petals(n){
   }
 }
 
-/* sound effects: made in the browser with Web Audio, start only after the guest taps */
+/* sound effects: festive wedding sounds made in the browser (Web Audio), start only after the guest taps */
 const sfx = (() => {
-  let ac = null, out = null, muted = false;
+  let ac = null, bus = null, master = null, muted = false;
+  const LEVEL = .85;
   const ctx = () => {
-    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); }
+    if (!ac) {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      ac = new A();
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+      master = ac.createGain(); master.gain.value = LEVEL;
+      // soft hall reverb so everything rings like a wedding hall
+      const len = Math.floor(ac.sampleRate * 2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+      const verb = ac.createConvolver(); verb.buffer = ir;
+      const wet = ac.createGain(); wet.gain.value = .3;
+      bus = ac.createGain();
+      bus.connect(master); bus.connect(verb); verb.connect(wet); wet.connect(master);
+      master.connect(comp); comp.connect(ac.destination);
+    }
     if (ac.state === "suspended") ac.resume();
     return ac;
   };
-  const noise = (c, secs) => { const b = c.createBuffer(1, Math.ceil(c.sampleRate * secs), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; return n; };
-  const env = (c, g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
-  function swoosh(dur, f0, f1, peak){
-    const c = ctx(); if (!c || muted) return; const t = c.currentTime;
-    const n = noise(c, dur + .1), bp = c.createBiquadFilter(), g = c.createGain();
-    bp.type = "bandpass"; bp.Q.value = .8; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    env(c, g, t, dur * .35, peak, dur * .65); n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + dur + .1);
+  const decay = (g, t, vol, dur, attack = .004) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + dur); };
+
+  // santoor-like plucked string
+  function pluck(c, f, t, vol = .14, dur = 1.3){
+    const g = c.createGain(), hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 180;
+    decay(g, t, vol, dur); g.connect(hp); hp.connect(bus);
+    [[-5, "triangle", 1], [5, "triangle", 1], [0, "sine", .35]].forEach(([cents, type, k]) => {
+      const o = c.createOscillator(), og = c.createGain(); o.type = type; o.frequency.value = type === "sine" ? f * 2 : f; o.detune.value = cents; og.gain.value = k;
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + .05);
+    });
   }
+  // bell / ghanti
+  function bell(c, f, t, vol = .12, dur = 2.5){
+    [[1, 1], [2.76, .4], [5.4, .18], [8.93, .08]].forEach(([r, k]) => {
+      const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * r;
+      decay(g, t, vol * k, dur / Math.sqrt(r), .003); o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + .1);
+    });
+  }
+  // dhol: "dha" (deep) and "dhin" (bright)
+  function drum(c, t, deep){
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(deep ? 130 : 230, t); o.frequency.exponentialRampToValueAtTime(deep ? 62 : 150, t + .18);
+    decay(g, t, deep ? .55 : .3, deep ? .4 : .28, .002); o.connect(g); g.connect(bus); o.start(t); o.stop(t + .5);
+    const n = c.createBufferSource(), b = c.createBuffer(1, Math.ceil(c.sampleRate * .06), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    n.buffer = b; const f = c.createBiquadFilter(), ng = c.createGain(); f.type = "bandpass"; f.frequency.value = deep ? 900 : 2600; f.Q.value = 1.2;
+    decay(ng, t, deep ? .12 : .09, .05, .001); n.connect(f); f.connect(ng); ng.connect(bus); n.start(t); n.stop(t + .07);
+  }
+  // jhyamta (brass cymbals)
+  function cymbal(c, t, vol = .07){
+    const n = c.createBufferSource(), b = c.createBuffer(1, Math.ceil(c.sampleRate * .5), c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    n.buffer = b; const f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = 6500; f.Q.value = .7;
+    decay(g, t, vol, .35, .002); n.connect(f); f.connect(g); g.connect(bus); n.start(t); n.stop(t + .5);
+    [3150, 4720, 6080].forEach(fr => { const o = c.createOscillator(), og = c.createGain(); o.type = "sine"; o.frequency.value = fr; decay(og, t, vol * .25, .45, .002); o.connect(og); og.connect(bus); o.start(t); o.stop(t + .55); });
+  }
+  // narsinga (long brass horn): a short rising call
+  function horn(c, t, vol = .06){
+    const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(196, t); o.frequency.exponentialRampToValueAtTime(293.66, t + .45);
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(1600, t + .5);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .3); g.gain.setValueAtTime(vol, t + .7); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2);
+    o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.3);
+  }
+  // shehnai (sahanai): reedy melody with gentle vibrato
+  function shehnai(c, t, notes, vol = .07){
+    const a = c.createOscillator(), b2 = c.createOscillator(), bm = c.createGain(), bp = c.createBiquadFilter(), lp = c.createBiquadFilter(), g = c.createGain();
+    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 5.5; lg.gain.value = 14; lfo.connect(lg); lg.connect(a.detune); lg.connect(b2.detune);
+    a.type = "sawtooth"; b2.type = "square"; bm.gain.value = .45; bp.type = "bandpass"; bp.frequency.value = 1500; bp.Q.value = 1.1; lp.type = "lowpass"; lp.frequency.value = 3800;
+    a.connect(bp); b2.connect(bm); bm.connect(bp); bp.connect(lp); lp.connect(g); g.connect(bus);
+    let x = t; g.gain.setValueAtTime(.0001, t);
+    notes.forEach(([f, len], i) => {
+      [a, b2].forEach(o => i ? o.frequency.setTargetAtTime(f, x, .025) : o.frequency.setValueAtTime(f, x));
+      g.gain.setTargetAtTime(vol, x, .03); g.gain.setTargetAtTime(vol * .7, x + len * .7, .05);
+      x += len;
+    });
+    g.gain.setTargetAtTime(.0001, x - .1, .12);
+    [a, b2, lfo].forEach(o => { o.start(t); o.stop(x + .6); });
+  }
+  // D major pentatonic: bright and festive
+  const S = [587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51, 1479.98, 1760, 1975.53, 2349.32];
+  const play = fn => { const c = ctx(); if (!c || muted) return; fn(c, c.currentTime + .02); };
+
   return {
     get muted(){ return muted; },
-    toggle(){ muted = !muted; if (out) out.gain.value = muted ? 0 : .9; return muted; },
-    crack(){
-      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
-      [0, .045].forEach((dt, i) => { const n = noise(c, .08), hp = c.createBiquadFilter(), g = c.createGain(); hp.type = "highpass"; hp.frequency.value = 1800; env(c, g, t + dt, .003, i ? .35 : .5, .06); n.connect(hp).connect(g).connect(out); n.start(t + dt); n.stop(t + dt + .1); });
-      const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(70, t + .12); env(c, g, t, .004, .35, .14); o.connect(g).connect(out); o.start(t); o.stop(t + .2);
-    },
-    rustle(){ swoosh(.5, 900, 2600, .22); },
-    slide(){ swoosh(.85, 1600, 500, .16); },
-    bell(){
-      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
-      [[392, 0], [587.3, .32]].forEach(([f, dt], k) => [[1, .32], [2.76, .12], [5.4, .06], [8.93, .03]].forEach(([r, a]) => {
-        const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * r;
-        env(c, g, t + dt, .006, a * (k ? .7 : 1), 3.2 / Math.sqrt(r)); o.connect(g).connect(out); o.start(t + dt); o.stop(t + dt + 3.6);
-      }));
-    },
-    tap(){
-      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
-      const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(660, t + .08); env(c, g, t, .004, .12, .12); o.connect(g).connect(out); o.start(t); o.stop(t + .2);
-    }
+    toggle(){ muted = !muted; if (master) master.gain.value = muted ? 0 : LEVEL; return muted; },
+    // seal opens: a bright little bell
+    crack(){ play((c, t) => { bell(c, 2349.32, t, .1, 1.6); pluck(c, 1174.66, t + .03, .1, 1); }); },
+    // flap folds back: a rising santoor run
+    rustle(){ play((c, t) => [0, 1, 2, 3, 4, 5, 6].forEach((k, i) => pluck(c, S[k], t + i * .075, .11, 1.1))); },
+    // card slides out: sparkling wind chimes
+    slide(){ play((c, t) => { for (let i = 0; i < 9; i++) bell(c, S[5 + Math.floor(Math.random() * 6)], t + i * .085 + Math.random() * .03, .045, 1.6); }); },
+    // invitation appears: dhol beat, santoor flourish and temple bell
+    bell(){ play((c, t) => {
+      bell(c, 392, t, .14, 3.6);
+      horn(c, t + .05);
+      // dhol in a lilting jhyaure-style 6/8, with jhyamta on the strong beats
+      const beat = .3;
+      [[0, 1], [2, 0], [3, 0], [4, 1], [6, 1], [8, 0], [9, 0], [10, 1], [12, 1]].forEach(([k, deep]) => drum(c, t + .55 + k * beat / 2, deep));
+      [0, 4, 6, 10, 12].forEach(k => cymbal(c, t + .55 + k * beat / 2, k % 6 ? .05 : .07));
+      // an original sahanai phrase on Sa Re Ga Pa (D E F# A)
+      const D = 587.33, E = 659.25, Fs = 739.99, A = 880;
+      shehnai(c, t + .7, [[D, .22], [E, .22], [Fs, .32], [A, .45], [Fs, .2], [E, .2], [D, .7]]);
+      [0, 2, 3, 5].forEach((k, i) => pluck(c, S[k], t + .55 + i * .09, .07, 1.5));
+      bell(c, 587.33, t + 2.4, .08, 3);
+    }); },
+    // taps on the map button and phone numbers
+    tap(){ play((c, t) => pluck(c, 880, t, .1, .9)); }
   };
 })();
 $("#snd").addEventListener("click", () => { const m = sfx.toggle(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
