@@ -69,18 +69,14 @@ a{color:inherit}
   padding:24px;
 }
 #intro.gone{opacity:0;visibility:hidden}
-.intro-pattern{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.22;
-  -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,.35) 0%, #000 75%);
-          mask-image:radial-gradient(ellipse 70% 55% at 50% 50%, rgba(0,0,0,.35) 0%, #000 75%);
-}
-.intro-frame{position:absolute;inset:14px;border:1px solid rgba(201,162,74,.55);pointer-events:none}
-.intro-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.25)}
-.intro-frame i{position:absolute;width:56px;height:56px;color:var(--gold)}
-.intro-frame i:nth-child(1){top:-1px;left:-1px}
-.intro-frame i:nth-child(2){top:-1px;right:-1px;transform:scaleX(-1)}
-.intro-frame i:nth-child(3){bottom:-1px;left:-1px;transform:scaleY(-1)}
-.intro-frame i:nth-child(4){bottom:-1px;right:-1px;transform:scale(-1,-1)}
+.intro-pattern{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 65% at 50% 48%, rgba(122,26,44,.25) 0%, rgba(40,4,10,0) 45%, rgba(30,3,8,.55) 100%)}
+.intro-frame{position:absolute;inset:12px;pointer-events:none}
+.intro-frame i{position:absolute;width:min(34vw,150px);height:min(34vw,150px);color:#d9b25c;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.intro-frame i:nth-child(1){top:0;left:0}
+.intro-frame i:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.intro-frame i:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
+.intro-frame i:nth-child(4){bottom:0;right:0;transform:scale(-1,-1)}
 .intro-frame svg{width:100%;height:100%;display:block}
 .intro-om{font-family:var(--serif);color:var(--gold);font-size:15px;margin-bottom:22px;position:relative}
 .intro-to{
@@ -92,7 +88,7 @@ a{color:inherit}
 .intro-to span{display:block;font-family:var(--sans);font-size:13px;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
 
 .envelope{position:relative;width:min(84vw,340px);aspect-ratio:3/2;perspective:1200px;cursor:pointer}
-.env-back{position:absolute;inset:0;background:#8a2132;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.env-back{position:absolute;inset:0;background:#8a2132;border-radius:6px;outline:1px solid rgba(217,178,92,.6);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .env-card{
   position:absolute;left:6%;right:6%;top:6%;bottom:8%;
   background:var(--ivory);border-radius:4px;
@@ -239,34 +235,57 @@ footer .made{font-size:11px;letter-spacing:2px;color:rgba(236,213,155,.5);margin
 <div id="intro" aria-label="निमन्त्रणा खाम">
   <svg class="intro-pattern" aria-hidden="true">
     <defs>
-      <pattern id="royal" width="120" height="120" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke="#ecd59b" stroke-width=".9">
-          <path d="M60 0C80 20 80 40 60 60S40 100 60 120M60 0C40 20 40 40 60 60S80 100 60 120"/>
-          <path d="M0 -60C20 -40 20 -20 0 0S-20 40 0 60M0 -60C-20 -40 -20 -20 0 0S20 40 0 60"/>
-          <path d="M0 60C20 80 20 100 0 120S-20 160 0 180M0 60C-20 80 -20 100 0 120S20 160 0 180"/>
-          <path d="M120 -60C140 -40 140 -20 120 0S100 40 120 60M120 -60C100 -40 100 -20 120 0S140 40 120 60"/>
-          <path d="M120 60C140 80 140 100 120 120S100 160 120 180M120 60C100 80 100 100 120 120S140 160 120 180"/>
+      <pattern id="royal" width="200" height="260" patternUnits="userSpaceOnUse" patternTransform="scale(.6)">
+        <rect width="200" height="260" fill="#580e1b"/>
+        <g id="vines" fill="none" stroke="#661424" stroke-width="2.2" stroke-linecap="round">
+          <path d="M100 0C128 8 140 40 156 70S200 108 200 130"/><path d="M100 0C72 8 60 40 44 70S0 108 0 130"/>
+          <path d="M100 260C128 252 140 220 156 190S200 152 200 130"/><path d="M100 260C72 252 60 220 44 190S0 152 0 130"/>
+          <path d="M156 70c10-6 20-4 24 4M44 70c-10-6-20-4-24 4M156 190c10 6 20 4 24-4M44 190c-10 6-20 4-24-4" stroke-width="1.6"/>
         </g>
-        <g id="bud" fill="#ecd59b" opacity=".9">
-          <path d="M60 20c3 4 3 8 0 10-3-2-3-6 0-10z"/><path d="M60 40c3-4 3-8 0-10-3 2-3 6 0 10z"/>
-          <path d="M50 30c4-3 8-3 10 0-2 3-6 3-10 0z"/><path d="M70 30c-4-3-8-3-10 0 2 3 6 3 10 0z"/>
-          <circle cx="60" cy="30" r="1.6"/>
+        <g fill="#661424">
+          <path d="M150 56c8-10 18-12 24-6-8 0-14 4-18 10zM50 56c-8-10-18-12-24-6 8 0 14 4 18 10zM150 204c8 10 18 12 24 6-8 0-14-4-18-10zM50 204c-8 10-18 12-24 6 8 0 14-4 18-10z"/>
         </g>
-        <use href="#bud" y="60"/><use href="#bud" x="-60"/><use href="#bud" x="-60" y="60"/><use href="#bud" x="60"/><use href="#bud" x="60" y="60"/>
-        <g id="rose" fill="none" stroke="#ecd59b" stroke-width=".8">
-          <circle cx="30" cy="0" r="9"/><circle cx="30" cy="0" r="3" fill="#ecd59b"/>
-          <path d="M30 -9v18M21 0h18M23.6 -6.4l12.8 12.8M36.4 -6.4l-12.8 12.8" opacity=".7"/>
+        <g id="dm" fill="#6b1727">
+          <path d="M0 -82C8 -70 10 -56 0 -40C-10 -56 -8 -70 0 -82Z"/>
+          <circle cx="0" cy="-90" r="3.5"/>
+          <path d="M0 -40C18 -38 26 -20 16 -4C26 -2 30 12 18 20C12 30 4 32 0 40C-4 32 -12 30 -18 20C-30 12 -26 -2 -16 -4C-26 -20 -18 -38 0 -40Z"/>
+          <g id="dmHalf">
+  <path d='M8 -44C22 -66 44 -72 54 -58C42 -60 34 -54 32 -46C42 -50 52 -44 50 -34C40 -40 28 -38 18 -30Z'/>
+  <path d='M20 -2C34 -16 52 -18 60 -6C50 -8 44 -2 44 4C54 2 62 10 58 20C50 12 40 12 32 16C40 22 42 32 36 40C32 30 26 24 18 22Z'/>
+  <path d='M6 40C20 46 34 60 30 80C26 70 20 64 12 62C16 70 14 78 8 82C6 70 2 60 0 56Z'/>
+  <path d='M22 -30C30 -26 34 -20 32 -12C28 -18 24 -20 18 -20Z'/>
+  <path d='M30 46C40 44 48 48 50 56C44 52 38 52 32 54Z'/></g>
+          <use href="#dmHalf" transform="scale(-1,1)"/>
+          <path d="M0 -28C8 -24 10 -12 4 -2C10 4 8 14 0 22C-8 14 -10 4 -4 -2C-10 -12 -8 -24 0 -28Z" fill="#5c0f1d"/>
+          <path d="M0 -18C4 -14 4 -8 0 -4C-4 -8 -4 -14 0 -18Z" fill="#6b1727"/>
+          <path d="M0 56C4 64 4 74 0 84C-4 74 -4 64 0 56Z"/>
         </g>
-        <use href="#rose" x="60" y="60"/><use href="#rose" y="120"/><use href="#rose" x="60" y="-60"/>
-        <g fill="#ecd59b"><circle cx="60" cy="0" r="2"/><circle cx="60" cy="60" r="2"/><circle cx="60" cy="120" r="2"/><circle cx="0" cy="60" r="2"/><circle cx="120" cy="60" r="2"/><circle cx="0" cy="0" r="2"/><circle cx="120" cy="0" r="2"/><circle cx="0" cy="120" r="2"/><circle cx="120" cy="120" r="2"/></g>
+        <use href="#dm" x="100" y="130"/>
+        <use href="#dm"/><use href="#dm" x="200"/><use href="#dm" y="260"/><use href="#dm" x="200" y="260"/>
       </pattern>
-      <symbol id="frameCorner" viewBox="0 0 56 56"><g fill="none" stroke="currentColor" stroke-width="1.1">
-        <path d="M1 1h30M1 1v30"/><path d="M1 1c14 2 20 10 16 16-6 4-14-2-16-16z" fill="rgba(201,162,74,.25)"/>
-        <circle cx="17" cy="17" r="2.5" fill="currentColor"/><path d="M17 17c10 1 16 7 18 16M17 17c1 10 7 16 16 18" opacity=".8"/>
+      <symbol id="frameCorner" viewBox="0 0 150 150"><g fill="none" stroke="currentColor" stroke-linecap="round">
+        <g id="fcArm">
+          <path d="M8 8H150" stroke-width="1.6"/>
+          <path d="M70 3H148M70 13H132" stroke-width=".8"/>
+          <path d="M56 8c3-9 13-12 19-6-6-1-10 1-11 6" stroke-width="1.3"/>
+          <path d="M56 8c3 9 13 12 19 6-6 1-10-1-11-6" stroke-width="1.3"/>
+          <path d="M75 2c4-2 8 0 8 4M75 14c4 2 8 0 8-4" stroke-width="1"/>
+          <circle cx="52" cy="8" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M30 16c4-6 10-7 14-3 3 4 0 9-4 8-3-1-3-5 0-5" stroke-width="1.1"/>
+        </g>
+        <use href="#fcArm" transform="matrix(0 1 1 0 0 0)"/>
+        <path d="M8 8C32 12 46 26 50 50C26 46 12 32 8 8Z" fill="rgba(217,178,92,.22)" stroke-width="1.3"/>
+        <path d="M17 17C30 20 38 28 41 41C28 38 20 30 17 17Z" stroke-width=".9"/>
+        <path d="M50 50c6-10 18-11 21-3 2 7-7 10-10 4" stroke-width="1.2"/>
+        <path d="M50 50c-10 6-11 18-3 21 7 2 10-7 4-10" stroke-width="1.2"/>
+        <path d="M50 50l10 10" stroke-width="1.2"/>
+        <circle cx="63" cy="63" r="2.6" fill="currentColor" stroke="none"/>
+        <circle cx="8" cy="8" r="2.4" fill="currentColor" stroke="none"/>
       </g></symbol>
     </defs>
     <rect width="100%" height="100%" fill="url(#royal)"/>
   </svg>
+  <div class="intro-vignette" aria-hidden="true"></div>
   <div class="intro-frame" aria-hidden="true"><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i></div>
   <p class="intro-om">॥ ॐ श्री गणेशाय नमः ॥</p>
   <p class="intro-to" id="introTo">सादर-निमन्त्रणा</p>
