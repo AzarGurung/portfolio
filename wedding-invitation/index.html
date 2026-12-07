@@ -200,7 +200,7 @@ h2{font-family:var(--display);font-weight:400;font-size:30px;color:var(--maroon)
 
 /* event */
 .event{position:relative;background:#fff;border:1px solid rgba(201,162,74,.5);border-radius:14px;padding:28px 20px 22px;text-align:center}
-.event::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,74,.25);border-radius:10px;pointer-events:none}
+
 .event-icon{width:40px;height:40px;margin:0 auto 6px;color:var(--gold-deep)}
 .event h3{font-family:var(--display);font-weight:400;font-size:26px;color:var(--maroon);line-height:1.35}
 .rows{margin-top:14px;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -283,7 +283,8 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
 .hero .hero-date .en{font-size:clamp(14.5px,2.1vh,18px)!important}
 .hero .hero-place{font-size:clamp(13px,1.9vh,15px)}
 .hero .scroll-cue{bottom:clamp(12px,2.2vh,22px)}
-.hero .scroll-cue i{height:clamp(14px,2.6vh,26px)}
+.hero .scroll-cue svg{width:30px;height:30px;fill:none;stroke:#9c7a2e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(6px);opacity:1}}
 .hero .corner{width:clamp(72px,24vw,118px);height:auto;aspect-ratio:320/300}
 
 @media (prefers-reduced-motion: reduce){
@@ -395,15 +396,15 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
       <span>मंगलम् भगवान विष्णु</span><span>मंगलम् गरुडध्वजः</span>
       <span>मंगलम् पुण्डरीकाक्ष</span><span>मंगलाय तनोहरि</span>
     </div>
-    <h1 class="title reveal">सादर-निमन्त्रणा<span class="en-caps" style="color:var(--gold-deep);margin-top:4px;font-size:12px">A warm invitation</span></h1>
+    <h1 class="title reveal">सादर-निमन्त्रणा</h1>
     <p class="who reveal"><small>डा. सुश्री</small>सृष्टि गुरुङ<span class="en-script" style="font-size:30px;color:var(--gold-deep)">Dr. Srishti Gurung</span></p>
-    <p class="weds reveal">र <span style="font-family:var(--en);font-style:italic">&amp;</span></p>
+    <p class="weds reveal">र</p>
     <p class="who reveal"><small>सेनानी श्री</small>अनमोल गुरुङ<span class="en-script" style="font-size:30px;color:var(--gold-deep)">Anmol Gurung</span></p>
     <div class="divider reveal">✦</div>
-    <p class="shubh reveal">शुभविवाह<span class="en-caps" style="color:var(--gold-deep);font-size:11px">The Wedding Celebration</span></p>
+    <p class="shubh reveal">शुभविवाह</p>
     <p class="hero-date reveal">२०८३ फाल्गुण ३ गते, सोमबार<em class="en" style="font-size:18px;color:var(--ink-soft)">Monday, 15 February 2027</em></p>
     <p class="hero-place reveal">पोखरा ईभेन्ट सेन्टर, पोखरा</p>
-    <div class="scroll-cue">तल सार्नुहोस्<i></i></div>
+    <div class="scroll-cue" aria-label="तल सार्नुहोस्"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
   <!-- Formal invitation (as printed on the card) -->
@@ -425,7 +426,7 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
   <!-- Countdown -->
   <section class="frame">
     <h2 class="reveal">शुभ घडी आउन बाँकी</h2>
-    <p class="sub reveal">२०८३ फाल्गुण ३ गते, बिहान १०:३० बजे<em class="en" style="font-size:16px;margin-top:2px">Counting down to the big day</em></p>
+    <p class="sub reveal">२०८३ फाल्गुण ३ गते, बिहान १०:३० बजे</p>
     <div class="countdown reveal" id="countdown">
       <div class="cd-box"><div class="cd-num" id="cdD">०</div><div class="cd-lbl">दिन</div></div>
       <div class="cd-box"><div class="cd-num" id="cdH">०</div><div class="cd-lbl">घण्टा</div></div>
@@ -437,20 +438,18 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
   <!-- Programme -->
   <section class="frame" style="padding-top:0">
     <article class="event reveal">
-      <svg class="event-icon" aria-hidden="true"><use href="#lotus"/></svg>
       <h3>वैवाहिक कार्यक्रम</h3>
-      <span class="en-caps" style="color:var(--gold-deep);margin-top:2px">Wedding Programme</span>
       <div class="rows">
-        <p class="row"><b>मितिः · <i>Date</i></b>२०८३ फाल्गुण ३ गते, सोमबार<em class="en">Monday, 15 February 2027</em></p>
-        <p class="row"><b>समयः · <i>Time</i></b>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म<em class="en">10:30 AM to 4:00 PM</em></p>
-        <p class="row"><b>बरियात स्वागतः · <i>Baraat welcome</i></b>२०८३ फाल्गुण ३ गते, सोमबार<em class="en">Monday, 15 February 2027</em></p>
-        <p class="row"><b>स्थानः · <i>Venue</i></b>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा<em class="en">Pokhara Event Center, Bulaudi, Lakeside, Pokhara</em></p>
-        <p class="row"><b>फोनः · <i>Phone</i></b><a href="tel:+97761591991">०६१-५९१९९१</a></p>
+        <p class="row"><b>मितिः</b>२०८३ फाल्गुण ३ गते, सोमबार</p>
+        <p class="row"><b>समयः</b>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म</p>
+        <p class="row"><b>बरियात स्वागतः</b>२०८३ फाल्गुण ३ गते, सोमबार</p>
+        <p class="row"><b>स्थानः</b>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा<em class="en">Pokhara Event Center, Bulaudi, Lakeside, Pokhara</em></p>
+        <p class="row"><b>फोनः</b><a href="tel:+97761591991">०६१-५९१९९१</a></p>
       </div>
       <div class="actions">
         <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pokhara%20Event%20Center%2C%20Lakeside%2C%20Pokhara">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          नक्सा · <span style="font-family:var(--en);font-style:italic;font-size:16px">Map</span>
+          नक्सा हेर्नुहोस्
         </a>
       </div>
     </article>
@@ -458,7 +457,7 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
 
   <!-- Request -->
   <section class="frame request">
-    <p class="reveal"><b>हार्दिक अनुरोधः · <i>A heartfelt request</i></b>कृपया फूल, खादा तथा उपहार नल्याउनु&nbsp;होला&nbsp;।<em class="en" style="font-size:17px;color:var(--ink-soft);margin-top:4px">Kindly, no flowers, khada or gifts.</em></p>
+    <p class="reveal">कृपया फूल, खादा तथा उपहार नल्याउनु&nbsp;होला&nbsp;।<em class="en" style="font-size:17px;color:var(--ink-soft);margin-top:4px">Kindly, no flowers, khada or gifts.</em></p>
   </section>
 
   <!-- Footer -->
@@ -466,13 +465,11 @@ footer .btn{border-color:var(--maroon);color:var(--ivory);background:var(--maroo
     <div class="foot-grid">
       <div class="foot-block reveal">
         <b>प्रार्थी</b>
-        <span class="en-caps" style="color:var(--gold);margin:-2px 0 8px">With love</span>
         <p>पिता श्री जगन बहादुर गुरुङ<br>माता श्रीमती जमुना गुरुङ</p>
       </div>
       <div class="divider reveal" style="margin:0 auto">✦</div>
       <div class="foot-block reveal">
         <b>असमर्थताको लागिः</b>
-        <span class="en-caps" style="color:var(--gold);margin:-2px 0 8px">If you are unable to attend</span>
         <p>शिरिषः <a href="tel:+9779769211309">९७६९२११३०९</a><br>सिमान्तः <a href="tel:+9779765625301">९७६५६२५३०१</a></p>
       </div>
     </div>
