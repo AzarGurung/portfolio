@@ -171,6 +171,9 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .letter .ko{font-weight:600;color:var(--gold-text);margin:10px 0}
 .letter .big{font-weight:700;font-size:28px;color:var(--crimson);margin:10px 0 4px}
 .letter .note{font-family:var(--en);font-style:italic;font-weight:500;font-size:18px;line-height:1.6;color:var(--muted)}
+.letter .note-name{font-family:var(--en);font-weight:500;font-size:25px;line-height:1.35;color:var(--maroon);letter-spacing:.3px;margin-top:8px}
+.letter .note-with{font-family:var(--en);font-style:italic;font-weight:500;font-size:18px;color:var(--gold-text);margin-top:6px}
+.letter .note-parents{font-family:var(--en);font-style:italic;font-weight:500;font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:10px}
 .letter .orn{margin:28px auto 22px}
 
 /* countdown */
@@ -203,7 +206,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .hosts .orn:not(:first-child){margin:26px auto}
 
 /* balanced line breaks (no lonely last word) */
-.letter p,.addr,.note,.row span,.row .en,.request p,.blk p,.sub{text-wrap:balance}
+.letter p,.addr,.note,.note-parents,.row span,.row .en,.request p,.blk p,.sub{text-wrap:balance}
 
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
@@ -308,7 +311,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     <p class="and rv">र</p>
     <p class="honor rv">सेनानी श्री</p>
     <p class="name rv">अनमोल गुरुङ</p>
-    <p class="en-name rv" lang="en">Anmol Gurung</p>
+    <p class="en-name rv" lang="en">Maj. Anmol Gurung</p>
     <svg class="orn rv" aria-hidden="true"><use href="#orn"/></svg>
     <p class="shubh rv">शुभविवाह</p>
     <p class="date rv">२०८३ फाल्गुण ३ गते, सोमबार</p>
@@ -330,18 +333,25 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     <p class="big rv">शुभविवाह</p>
     <p class="rv">को पावन अवसरमा आयोजित प्रिति भोजमा सहभागी हुनु भई वरवधुलाई आशीर्वाद प्रदान गरिदिनु हुन सादर निमन्त्रणा गर्दछौं&nbsp;।</p>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-    <p class="note rv" lang="en">With the blessings of our ancestors, we warmly invite you to the reception celebrating the wedding of our eldest daughter, Dr. Srishti Gurung, with Anmol Gurung, and to bless the couple.</p>
+    <div class="en-invite rv" lang="en">
+      <p class="note">With the blessings of our ancestors, we request your gracious presence at the wedding reception of our elder daughter</p>
+      <p class="note-name">Dr. Srishti Gurung</p>
+      <p class="note-with">with</p>
+      <p class="note-name">Maj. Anmol Gurung</p>
+      <p class="note-parents">S/o Mr. Nirman Singh Gurung and Mrs. Samita Ghale Gurung</p>
+      <p class="note">to bestow your blessings upon the bride and groom.</p>
+    </div>
   </section>
 
   <section class="sec">
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <h2 class="rv">शुभ घडी आउन बाँकी</h2>
-    <p class="sub rv">२०८३ फाल्गुण ३ गते, बिहान १०:३० बजे</p>
+    <p class="sub rv">२०८३ फाल्गुण ३ गते, बिहान 10:30 बजे</p>
     <div class="cd rv" id="cd">
-      <div><b id="cdD">०</b><span>दिन</span></div>
-      <div><b id="cdH">००</b><span>घण्टा</span></div>
-      <div><b id="cdM">००</b><span>मिनेट</span></div>
-      <div><b id="cdS">००</b><span>सेकेन्ड</span></div>
+      <div><b id="cdD">0</b><span>दिन</span></div>
+      <div><b id="cdH">00</b><span>घण्टा</span></div>
+      <div><b id="cdM">00</b><span>मिनेट</span></div>
+      <div><b id="cdS">00</b><span>सेकेन्ड</span></div>
     </div>
   </section>
 
@@ -350,7 +360,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     <h2 class="rv">वैवाहिक कार्यक्रम</h2>
     <div class="rows">
       <p class="row rv"><b>मितिः</b><span>२०८३ फाल्गुण ३ गते, सोमबार</span></p>
-      <p class="row rv"><b>समयः</b><span>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म</span></p>
+      <p class="row rv"><b>समयः</b><span>बिहान 10:30 बजेदेखि दिउँसो 4:00 बजेसम्म</span></p>
       <p class="row rv"><b>बरियात स्वागतः</b><span>२०८३ फाल्गुण ३ गते, सोमबार</span></p>
       <p class="row rv"><b>स्थानः</b><span>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा</span><em class="en" lang="en">Pokhara Event Center, Bulaudi, Lakeside,&nbsp;Pokhara</em></p>
       <p class="row rv"><b>फोनः</b><span><a href="tel:+97761591991">०६१-५९१९९१</a></span></p>
@@ -387,7 +397,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 
 <script>
 const $ = s => document.querySelector(s);
-const npDigits = n => String(n).replace(/\d/g, d => "०१२३४५६७८९"[d]);
 const START = new Date("2027-02-15T10:30:00+05:45");   // 2083 Falgun 3, Monday, 10:30 Nepal time
 
 /* personal link: ?to=माया काकी */
@@ -402,8 +411,8 @@ if (guest) {
 (function tick(){
   const ms = START - Date.now();
   if (ms <= 0) { $("#cd").outerHTML = '<p class="cd-done">शुभविवाहको शुभ घडी आइपुग्यो</p>'; return; }
-  const p2 = n => npDigits(String(n).padStart(2, "0"));
-  $("#cdD").textContent = npDigits(Math.floor(ms / 864e5));
+  const p2 = n => String(n).padStart(2, "0");
+  $("#cdD").textContent = Math.floor(ms / 864e5);
   $("#cdH").textContent = p2(Math.floor(ms / 36e5) % 24);
   $("#cdM").textContent = p2(Math.floor(ms / 6e4) % 60);
   $("#cdS").textContent = p2(Math.floor(ms / 1e3) % 60);
