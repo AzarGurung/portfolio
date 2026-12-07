@@ -120,9 +120,9 @@ main::after{inset:12px;border:.5px solid var(--line)}
 .corner.tl{top:9px;left:9px}.corner.tr{top:9px;right:9px;transform:scaleX(-1)}
 .corner.bl{bottom:9px;left:9px;transform:scaleY(-1)}.corner.br{bottom:9px;right:9px;transform:scale(-1,-1)}
 
-.sec{position:relative;z-index:3;padding:30px 28px;text-align:center}
+.sec{position:relative;z-index:3;padding:0 28px 34px;text-align:center}
 .orn{display:block;width:150px;height:12px;margin:0 auto}
-.sec > .orn:first-child{margin-bottom:30px}
+.sec > .orn:first-child{margin-bottom:32px}
 
 h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .sub{font-weight:500;font-size:14.5px;color:var(--gold-text);margin-top:4px}
@@ -135,7 +135,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
   padding:clamp(40px,7vh,64px) 26px clamp(56px,9vh,84px);
 }
 .om{font-weight:500;color:var(--crimson);font-size:clamp(13px,2vh,16px)}
-.shloka{display:grid;grid-template-columns:auto auto;gap:0 16px;margin-top:.8vh;color:var(--crimson);font-size:clamp(11.5px,1.7vh,13.5px);line-height:1.65}
+.shloka{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 16px;margin-top:.8vh;color:var(--crimson);font-size:clamp(11.5px,1.7vh,13.5px);line-height:1.65}
 .shloka span:nth-child(odd){text-align:right}.shloka span:nth-child(even){text-align:left}
 .hero .orn{margin:clamp(10px,2vh,18px) auto}
 .title{font-weight:700;color:var(--maroon);font-size:clamp(27px,4.6vh,36px);line-height:1.3}
@@ -173,10 +173,10 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .row b{display:block;font-weight:500;font-size:14px;color:var(--gold-text)}
 .row span{display:block;font-weight:500;font-size:17px;line-height:1.6;color:var(--ink)}
 .row .en{display:block;font-size:16px;font-weight:500}
-.row a{text-decoration:none;border-bottom:1px solid var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:10px 22px;border-radius:999px;
+.row a,.blk a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:26px;padding:14px 24px 5px;line-height:1.5;border-radius:999px;
   background:var(--maroon);color:var(--cream);border:1px solid var(--gold);text-decoration:none;font-weight:500;font-size:15.5px}
-.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
+.btn svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;position:relative;top:-5px}
 .btn:active{transform:scale(.97)}
 
 /* request */
@@ -187,14 +187,20 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 /* hosts */
 .blk h3{font-weight:700;font-size:21px;color:var(--maroon)}
 .blk p{font-size:17px;line-height:1.85;color:var(--ink);margin-top:4px}
-.blk a{text-decoration:none;border-bottom:1px solid var(--gold)}
-.hosts .orn{margin:26px auto}
-.emblem{display:block;width:62px;height:62px;margin:34px auto 26px;background:url(/wedding-invitation/seal.jpg) 0 0/100% 100%;
-  -webkit-mask-image:radial-gradient(circle closest-side,#000 88%,transparent 95%);mask-image:radial-gradient(circle closest-side,#000 88%,transparent 95%)}
+.hosts .orn:not(:first-child){margin:26px auto}
+
+/* balanced line breaks (no lonely last word) */
+.letter p,.addr,.note,.row span,.row .en,.request p,.blk p,.sub{text-wrap:balance}
 
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
+
+/* sound toggle */
+.snd{position:fixed;right:16px;bottom:16px;z-index:40;width:42px;height:42px;border-radius:50%;display:none;align-items:center;justify-content:center;background:var(--maroon);border:1px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.snd.show{display:flex}
+.snd svg{width:19px;height:19px;fill:none;stroke:var(--gold-bright);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.snd .off{display:none}.snd.muted .on{display:none}.snd.muted .off{display:inline}
 
 /* petals */
 .petal{position:fixed;top:-30px;z-index:60;pointer-events:none;border-radius:80% 0 80% 0;opacity:.9;animation:fall linear forwards}
@@ -300,13 +306,13 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 
   <section class="sec letter">
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-    <p class="rv">हाम्रा पितृहरुको आशीर्वादले हाम्री आयुष्मती ज्येष्ठ सुपुत्री</p>
+    <p class="rv">हाम्रा पितृहरुको आशीर्वादले हाम्री आयुष्मती ज्येष्ठ&nbsp;सुपुत्री</p>
     <p class="nm rv">डा. सुश्री सृष्टि गुरुङ</p>
     <p class="addr rv">साविक माछापुच्छ्रे गाउँपालिका -७, धम्पुस, नयाँ गाउँ हाल<br>पोखरा महानगरपालिका -३, नदीपुर निवासी</p>
     <p class="ko rv">को</p>
     <p class="addr rv">कुश्मा नगरपालिका -५, आर्थर, जरेखोला हाल<br>काठमाण्डौ महा नगरपालिका -३, धारापाटी निवासी</p>
     <p class="nm rv">सेनानी श्री अनमोल गुरुङ</p>
-    <p class="addr rv">(पिताः श्री निरमान सिंह गुरुङ, माताः श्रीमती समिता घले गुरुङ)</p>
+    <p class="addr rv">(पिताः श्री निरमान सिंह गुरुङ, माताः श्रीमती समिता घले&nbsp;गुरुङ)</p>
     <p class="rv" style="margin-top:10px">को साथ सु-सम्पन्न हुने</p>
     <p class="big rv">शुभविवाह</p>
     <p class="rv">को पावन अवसरमा आयोजित प्रिति भोजमा सहभागी हुनु भई वरवधुलाई आशीर्वाद प्रदान गरिदिनु हुन सादर निमन्त्रणा गर्दछौं&nbsp;।</p>
@@ -333,7 +339,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
       <p class="row rv"><b>मितिः</b><span>२०८३ फाल्गुण ३ गते, सोमबार</span></p>
       <p class="row rv"><b>समयः</b><span>बिहान १०:३० बजेदेखि दिउँसो ४:०० बजेसम्म</span></p>
       <p class="row rv"><b>बरियात स्वागतः</b><span>२०८३ फाल्गुण ३ गते, सोमबार</span></p>
-      <p class="row rv"><b>स्थानः</b><span>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा</span><em class="en">Pokhara Event Center, Bulaudi, Lakeside, Pokhara</em></p>
+      <p class="row rv"><b>स्थानः</b><span>पोखरा ईभेन्ट सेन्टर, बुलौदी, लेकसाईड, पोखरा</span><em class="en">Pokhara Event Center, Bulaudi, Lakeside,&nbsp;Pokhara</em></p>
       <p class="row rv"><b>फोनः</b><span><a href="tel:+97761591991">०६१-५९१९९१</a></span></p>
     </div>
     <a class="btn rv" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Pokhara%20Event%20Center%2C%20Lakeside%2C%20Pokhara">
@@ -350,7 +356,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     </div>
   </section>
 
-  <section class="sec hosts" style="padding-bottom:30px">
+  <section class="sec hosts" style="padding-bottom:64px">
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="blk rv">
       <h3>प्रार्थी</h3>
@@ -361,9 +367,10 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
       <h3>असमर्थताको लागिः</h3>
       <p>शिरिषः <a href="tel:+9779769211309">९७६९२११३०९</a><br>सिमान्तः <a href="tel:+9779765625301">९७६५६२५३०१</a></p>
     </div>
-    <span class="emblem rv" aria-hidden="true"></span>
   </section>
 </main>
+
+<button class="snd" id="snd" aria-label="आवाज बन्द गर्नुहोस् (Mute)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <script>
 const $ = s => document.querySelector(s);
@@ -410,6 +417,48 @@ function petals(n){
   }
 }
 
+/* sound effects: made in the browser with Web Audio, start only after the guest taps */
+const sfx = (() => {
+  let ac = null, out = null, muted = false;
+  const ctx = () => {
+    if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  };
+  const noise = (c, secs) => { const b = c.createBuffer(1, Math.ceil(c.sampleRate * secs), c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; return n; };
+  const env = (c, g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
+  function swoosh(dur, f0, f1, peak){
+    const c = ctx(); if (!c || muted) return; const t = c.currentTime;
+    const n = noise(c, dur + .1), bp = c.createBiquadFilter(), g = c.createGain();
+    bp.type = "bandpass"; bp.Q.value = .8; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    env(c, g, t, dur * .35, peak, dur * .65); n.connect(bp).connect(g).connect(out); n.start(t); n.stop(t + dur + .1);
+  }
+  return {
+    get muted(){ return muted; },
+    toggle(){ muted = !muted; if (out) out.gain.value = muted ? 0 : .9; return muted; },
+    crack(){
+      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
+      [0, .045].forEach((dt, i) => { const n = noise(c, .08), hp = c.createBiquadFilter(), g = c.createGain(); hp.type = "highpass"; hp.frequency.value = 1800; env(c, g, t + dt, .003, i ? .35 : .5, .06); n.connect(hp).connect(g).connect(out); n.start(t + dt); n.stop(t + dt + .1); });
+      const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(70, t + .12); env(c, g, t, .004, .35, .14); o.connect(g).connect(out); o.start(t); o.stop(t + .2);
+    },
+    rustle(){ swoosh(.5, 900, 2600, .22); },
+    slide(){ swoosh(.85, 1600, 500, .16); },
+    bell(){
+      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
+      [[392, 0], [587.3, .32]].forEach(([f, dt], k) => [[1, .32], [2.76, .12], [5.4, .06], [8.93, .03]].forEach(([r, a]) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * r;
+        env(c, g, t + dt, .006, a * (k ? .7 : 1), 3.2 / Math.sqrt(r)); o.connect(g).connect(out); o.start(t + dt); o.stop(t + dt + 3.6);
+      }));
+    },
+    tap(){
+      const c = ctx(); if (!c || muted) return; const t = c.currentTime;
+      const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(660, t + .08); env(c, g, t, .004, .12, .12); o.connect(g).connect(out); o.start(t); o.stop(t + .2);
+    }
+  };
+})();
+$("#snd").addEventListener("click", () => { const m = sfx.toggle(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
+document.querySelectorAll("main a").forEach(a => a.addEventListener("click", () => sfx.tap()));
+
 /* open the envelope */
 const wait = ms => new Promise(r => setTimeout(r, ms));
 function anim(el, frames, opts){
@@ -428,12 +477,15 @@ let opened = false;
 async function openInvite(){
   if (opened) return; opened = true;
   const intro = $("#intro"), card = $("#card");
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showInvitation(); return; }
+  $("#snd").classList.add("show");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { sfx.bell(); showInvitation(); return; }
   if (navigator.vibrate) navigator.vibrate(25);
 
   const base = card.getBoundingClientRect();                 // card before it moves
   intro.classList.add("opening");                            // seal cracks, words fade
+  sfx.crack();
   await wait(350);
+  sfx.rustle();
 
   // flap folds up and back (flat 2D flip: same layering in every browser)
   await anim($(".flap-front"), [{ transform: "scaleY(1)", filter: "brightness(1)" }, { transform: "scaleY(0)", filter: "brightness(.82)" }], { duration: 380, easing: "cubic-bezier(.5,0,.9,.5)" });
@@ -441,6 +493,7 @@ async function openInvite(){
 
   // card slides fully out of the envelope
   await wait(150);
+  sfx.slide();
   await anim(card, [{ transform: "translateY(0)" }, { transform: "translateY(-108%)" }], { duration: 850, easing: "cubic-bezier(.45,0,.25,1)" });
   await back;
 
@@ -449,11 +502,10 @@ async function openInvite(){
   const rise = -1.08 * base.height;
   const ty = innerHeight / 2 - (base.top + base.height / 2);
   const sc = Math.min(1.3, (innerWidth - 48) / base.width);
-  [".env-back", ".env-front", ".flap-back", ".flap-front", ".seal"].forEach(s =>
-    anim($(s), [{ opacity: 1, transform: getComputedStyle($(s)).transform === "none" ? "translateY(0)" : getComputedStyle($(s)).transform },
-                { opacity: 0, transform: (s === ".seal" ? "translate(-50%,-50%) " : s === ".flap-back" ? "scaleY(-1) " : "") + "translateY(40px)" }],
-         { duration: 600, easing: "ease-in" }));
+  [".env-back", ".env-front", ".flap-back", ".flap-front", ".seal"].forEach(sel =>
+    anim($(sel), [{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: "ease" }));
   petals(30);
+  sfx.bell();
   await anim(card, [{ transform: `translateY(${rise}px)` }, { transform: `translateY(${ty}px) scale(${sc})` }], { duration: 850, easing: "cubic-bezier(.45,0,.2,1)" });
   await wait(450);
   showInvitation();
