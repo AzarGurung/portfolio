@@ -567,18 +567,18 @@ const sfx = (() => {
     tap(){ play((c, t) => pluck(c, 880, t, .1, .9)); }
   };
 })();
-/* wedding song: plays as background audio only (no video), heard from 1:18, gently faded in.
-   Put the song file at /wedding-invitation/song.mp3 and set SRC below; while SRC is empty nothing plays. */
+/* wedding song: "Timi Ra Ma" as background audio only (no video).
+   song.mp3 is trimmed to start at 1:14.8; it stays silent for 3.2 s while the envelope opens,
+   so guests hear it from 1:18, gently faded in. Loops quietly. */
 const music = (() => {
-  const SRC = "", FROM = 74.8, LEVEL = .8, AUDIBLE_AFTER = 3200;   // silent for 3.2 s while the envelope opens, so the song is heard from 1:18
+  const SRC = "/wedding-invitation/song.mp3", LEVEL = .8, AUDIBLE_AFTER = 3200;
   let a = null, g = null, paused = false, started = false;
   return {
     start(){
       if (!SRC || started) return; started = true;
-      a = new Audio(SRC + "#t=" + FROM); a.preload = "auto"; a.loop = true; a.setAttribute("playsinline", "");
+      a = new Audio(SRC); a.preload = "auto"; a.loop = true; a.setAttribute("playsinline", "");
       try { const c = sfx.context(); if (c) { const node = c.createMediaElementSource(a); g = c.createGain(); g.gain.value = 0; node.connect(g); g.connect(c.destination); } } catch (e) { g = null; }
       if (!g) a.volume = 0;
-      a.addEventListener("loadedmetadata", () => { if (a.currentTime < FROM - 1) try { a.currentTime = FROM; } catch (e) {} }, { once: true });
       a.play().catch(() => {});
       setTimeout(() => {
         if (paused) return;
