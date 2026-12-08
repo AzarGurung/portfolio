@@ -205,6 +205,15 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .blk p{font-size:17px;line-height:1.85;color:var(--ink);margin-top:4px}
 .hosts .orn:not(:first-child){margin:26px auto}
 
+/* RSVP contacts */
+.rsvp{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:5px;padding-left:5px;color:var(--gold-text);margin-top:2px}
+.contacts{display:grid;grid-template-columns:1fr 1fr;margin:18px auto 0;max-width:320px}
+.blk a.contact{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;text-decoration:none}
+.contact + .contact{border-left:1px solid var(--line)}
+.c-np{font-weight:600;font-size:18px;line-height:1.45;color:var(--maroon)}
+.c-en{font-family:var(--en);font-style:italic;font-weight:500;font-size:16px;line-height:1.2;color:var(--gold-text)}
+.c-num{margin-top:8px;font-weight:500;font-size:16px;letter-spacing:.4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
+
 /* balanced line breaks (no lonely last word) */
 .letter p,.addr,.note,.note-parents,.row span,.row .en,.request p,.blk p,.sub{text-wrap:balance}
 
@@ -334,11 +343,11 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     <p class="rv">को पावन अवसरमा आयोजित प्रिति भोजमा सहभागी हुनु भई वरवधुलाई आशीर्वाद प्रदान गरिदिनु हुन सादर निमन्त्रणा गर्दछौं&nbsp;।</p>
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="en-invite rv" lang="en">
-      <p class="note">With the blessings of our ancestors, we request your gracious presence at the wedding reception of our elder daughter</p>
+      <p class="note">With the blessings of our ancestors, Mr.&nbsp;Jagan&nbsp;Bahadur&nbsp;Gurung and Mrs.&nbsp;Jamuna&nbsp;Gurung request your gracious presence at the wedding reception of their elder daughter</p>
       <p class="note-name">Dr. Srishti Gurung</p>
       <p class="note-with">with</p>
       <p class="note-name">Maj. Anmol Gurung</p>
-      <p class="note-parents">S/o Mr. Nirman Singh Gurung and Mrs. Samita Ghale Gurung</p>
+      <p class="note-parents">S/o Mr.&nbsp;Nirman&nbsp;Singh&nbsp;Gurung and Mrs.&nbsp;Samita&nbsp;Ghale&nbsp;Gurung</p>
       <p class="note">to bestow your blessings upon the bride and groom.</p>
     </div>
   </section>
@@ -387,7 +396,11 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
     <div class="blk rv">
       <h3>असमर्थताको लागिः</h3>
-      <p>शिरिषः <a href="tel:+9779769211309">9769211309</a><br>सिमान्तः <a href="tel:+9779765625301">9765625301</a></p>
+      <p class="rsvp" lang="en">RSVP</p>
+      <div class="contacts">
+        <a class="contact" href="tel:+9779769211309"><span class="c-np">शिरिष</span><span class="c-en" lang="en">Shirish</span><span class="c-num">9769211309</span></a>
+        <a class="contact" href="tel:+9779765625301"><span class="c-np">सिमान्त</span><span class="c-en" lang="en">Simant</span><span class="c-num">9765625301</span></a>
+      </div>
     </div>
   </section>
 </main>
