@@ -24,7 +24,6 @@
 <link rel="apple-touch-icon" href="/wedding-invitation/seal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.youtube.com">
 <link rel="preload" as="image" href="/wedding-invitation/damask.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="/wedding-invitation/env.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="/wedding-invitation/seal.jpg">
@@ -209,11 +208,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .blk p{font-size:17px;line-height:1.85;color:var(--ink);margin-top:4px}
 .hosts .orn:not(:first-child){margin:26px auto}
 
-/* song */
-.song-title{font-family:var(--en);font-style:italic;font-weight:500;font-size:17px;color:var(--gold-text);margin-top:2px}
-.song{position:relative;margin:20px auto 0;max-width:340px;height:200px;background:#1b0a0d url(https://i.ytimg.com/vi/IS4_1sAucEw/hqdefault.jpg) center/cover;border:1px solid var(--gold);outline:.5px solid var(--line);outline-offset:3px}
-.song iframe,#yt{display:block;width:100%;height:100%;border:0}
-
 /* RSVP contacts */
 .rsvp{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:5px;padding-left:5px;color:var(--gold-text);margin-top:2px}
 .contacts{display:grid;grid-template-columns:1fr 1fr;margin:18px auto 0;max-width:320px}
@@ -371,13 +365,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
       <div><b id="cdM">00</b><span>मिनेट</span></div>
       <div><b id="cdS">00</b><span>सेकेन्ड</span></div>
     </div>
-  </section>
-
-  <section class="sec">
-    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
-    <h2 class="rv">हाम्रो गीत</h2>
-    <p class="song-title rv" lang="en">Timi Ra Ma · Salin Magar ft. Deeya Gurung</p>
-    <div class="song rv"><div id="yt"></div></div>
   </section>
 
   <section class="sec">
@@ -554,6 +541,7 @@ const sfx = (() => {
 
   return {
     get muted(){ return muted; },
+    context(){ return ctx(); },
     toggle(){ muted = !muted; if (master) master.gain.value = muted ? 0 : LEVEL; return muted; },
     // seal opens: a bright little bell
     crack(){ play((c, t) => { bell(c, 2349.32, t, .1, 1.6); pluck(c, 1174.66, t + .03, .1, 1); }); },
@@ -579,34 +567,29 @@ const sfx = (() => {
     tap(){ play((c, t) => pluck(c, 880, t, .1, .9)); }
   };
 })();
-/* wedding song: "Timi Ra Ma" via YouTube's player, from 1:17, gently faded in */
+/* wedding song: plays as background audio only (no video), heard from 1:18, gently faded in.
+   Put the song file at /wedding-invitation/song.mp3 and set SRC below; while SRC is empty nothing plays. */
 const music = (() => {
-  const ID = "IS4_1sAucEw", FROM = 74, AUDIBLE_AFTER = 3200, LEVEL = 70;
-  let player = null, ready = false, wanted = false, loading = false, paused = false;
-  function load(){
-    if (loading) return; loading = true;
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player("yt", { videoId: ID, width: "100%", height: "100%",
-        playerVars: { start: FROM, playsinline: 1, rel: 0, controls: 1 },
-        events: { onReady: () => { ready = true; if (wanted && !paused) begin(); } } });
-    };
-    const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.append(sc);
-  }
-  function begin(){
-    try {
-      player.setVolume(0); player.seekTo(FROM, true); player.playVideo();
-      let v = 0; setTimeout(() => { const iv = setInterval(() => { v += 4; if (paused) return clearInterval(iv); player.setVolume(Math.min(v, LEVEL)); if (v >= LEVEL) clearInterval(iv); }, 80); }, AUDIBLE_AFTER);
-    } catch (e) {}
-  }
+  const SRC = "", FROM = 74.8, LEVEL = .8, AUDIBLE_AFTER = 3200;   // silent for 3.2 s while the envelope opens, so the song is heard from 1:18
+  let a = null, g = null, paused = false, started = false;
   return {
-    load,
-    start(){ wanted = true; if (!loading) load(); if (ready) begin(); },
-    pause(){ paused = true; if (ready) try { player.pauseVideo(); } catch (e) {} },
-    resume(){ paused = false; if (ready && wanted) try { player.setVolume(LEVEL); player.playVideo(); } catch (e) {} }
+    start(){
+      if (!SRC || started) return; started = true;
+      a = new Audio(SRC + "#t=" + FROM); a.preload = "auto"; a.loop = true; a.setAttribute("playsinline", "");
+      try { const c = sfx.context(); if (c) { const node = c.createMediaElementSource(a); g = c.createGain(); g.gain.value = 0; node.connect(g); g.connect(c.destination); } } catch (e) { g = null; }
+      if (!g) a.volume = 0;
+      a.addEventListener("loadedmetadata", () => { if (a.currentTime < FROM - 1) try { a.currentTime = FROM; } catch (e) {} }, { once: true });
+      a.play().catch(() => {});
+      setTimeout(() => {
+        if (paused) return;
+        if (g) { const t = g.context.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(LEVEL, t + 1.6); }
+        else { let v = 0; const iv = setInterval(() => { v += .05; a.volume = Math.min(v, LEVEL); if (v >= LEVEL) clearInterval(iv); }, 80); }
+      }, AUDIBLE_AFTER);
+    },
+    pause(){ paused = true; if (a) a.pause(); },
+    resume(){ paused = false; if (a) { if (g) g.gain.value = LEVEL; else a.volume = LEVEL; a.play().catch(() => {}); } }
   };
 })();
-// load YouTube only once the envelope screen is fully shown, so it never slows the first screen
-if (document.readyState === "complete") setTimeout(music.load, 800); else window.addEventListener("load", () => setTimeout(music.load, 800));
 
 $("#snd").addEventListener("click", () => { const m = sfx.toggle(); m ? music.pause() : music.resume(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
 document.querySelectorAll("main a").forEach(a => a.addEventListener("click", () => sfx.tap()));
