@@ -24,6 +24,10 @@
 <link rel="apple-touch-icon" href="/wedding-invitation/seal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preload" as="image" href="/wedding-invitation/damask.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/wedding-invitation/env.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/wedding-invitation/seal.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -77,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .envelope{position:relative;width:min(86vw,360px);aspect-ratio:922/682;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .env-back{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,#b9ad94,#d8cdb5 35%,#e3d9c4);box-shadow:0 28px 50px -18px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25)}
 .env-front{position:absolute;inset:0;z-index:3;background:url(/wedding-invitation/env.jpg) 0 0/100% 100%;-webkit-clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%,100% 100%,0% 100%);clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%,100% 100%,0% 100%)}
-.flap{position:absolute;inset:0;transform-origin:50% 0;-webkit-clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);background:url(/wedding-invitation/env.jpg) 0 0/100% 100%}
+.flap{will-change:transform;position:absolute;inset:0;transform-origin:50% 0;-webkit-clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);background:url(/wedding-invitation/env.jpg) 0 0/100% 100%}
 .flap-front{z-index:4}
 .flap-back{z-index:1;transform:scaleY(0);background:linear-gradient(rgba(70,40,20,.16),rgba(70,40,20,.06)),url(/wedding-invitation/env.jpg) 0 0/100% 100%}
 .seal{position:absolute;left:50.33%;top:69.8%;z-index:6;width:19.52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 3px 4px rgba(40,0,0,.35));animation:pulse 2.2s ease-in-out infinite}
@@ -100,7 +104,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* the card inside the envelope */
 .env-card{
-  position:absolute;left:6%;right:6%;top:5%;bottom:6%;z-index:2;
+  will-change:transform;position:absolute;left:6%;right:6%;top:5%;bottom:6%;z-index:2;
   background:var(--paper);border-radius:2px;box-shadow:0 2px 10px rgba(60,20,10,.18);
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
 }
@@ -204,6 +208,11 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .blk h3{font-weight:700;font-size:21px;color:var(--maroon)}
 .blk p{font-size:17px;line-height:1.85;color:var(--ink);margin-top:4px}
 .hosts .orn:not(:first-child){margin:26px auto}
+
+/* song */
+.song-title{font-family:var(--en);font-style:italic;font-weight:500;font-size:17px;color:var(--gold-text);margin-top:2px}
+.song{position:relative;margin:20px auto 0;max-width:340px;height:200px;background:#1b0a0d url(https://i.ytimg.com/vi/IS4_1sAucEw/hqdefault.jpg) center/cover;border:1px solid var(--gold);outline:.5px solid var(--line);outline-offset:3px}
+.song iframe,#yt{display:block;width:100%;height:100%;border:0}
 
 /* RSVP contacts */
 .rsvp{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:5px;padding-left:5px;color:var(--gold-text);margin-top:2px}
@@ -362,6 +371,13 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
       <div><b id="cdM">00</b><span>मिनेट</span></div>
       <div><b id="cdS">00</b><span>सेकेन्ड</span></div>
     </div>
+  </section>
+
+  <section class="sec">
+    <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+    <h2 class="rv">हाम्रो गीत</h2>
+    <p class="song-title rv" lang="en">Timi Ra Ma · Salin Magar ft. Deeya Gurung</p>
+    <div class="song rv"><div id="yt"></div></div>
   </section>
 
   <section class="sec">
@@ -563,7 +579,36 @@ const sfx = (() => {
     tap(){ play((c, t) => pluck(c, 880, t, .1, .9)); }
   };
 })();
-$("#snd").addEventListener("click", () => { const m = sfx.toggle(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
+/* wedding song: "Timi Ra Ma" via YouTube's player, from 1:17, gently faded in */
+const music = (() => {
+  const ID = "IS4_1sAucEw", FROM = 74, AUDIBLE_AFTER = 3200, LEVEL = 70;
+  let player = null, ready = false, wanted = false, loading = false, paused = false;
+  function load(){
+    if (loading) return; loading = true;
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player("yt", { videoId: ID, width: "100%", height: "100%",
+        playerVars: { start: FROM, playsinline: 1, rel: 0, controls: 1 },
+        events: { onReady: () => { ready = true; if (wanted && !paused) begin(); } } });
+    };
+    const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.append(sc);
+  }
+  function begin(){
+    try {
+      player.setVolume(0); player.seekTo(FROM, true); player.playVideo();
+      let v = 0; setTimeout(() => { const iv = setInterval(() => { v += 4; if (paused) return clearInterval(iv); player.setVolume(Math.min(v, LEVEL)); if (v >= LEVEL) clearInterval(iv); }, 80); }, AUDIBLE_AFTER);
+    } catch (e) {}
+  }
+  return {
+    load,
+    start(){ wanted = true; if (!loading) load(); if (ready) begin(); },
+    pause(){ paused = true; if (ready) try { player.pauseVideo(); } catch (e) {} },
+    resume(){ paused = false; if (ready && wanted) try { player.setVolume(LEVEL); player.playVideo(); } catch (e) {} }
+  };
+})();
+// load YouTube only once the envelope screen is fully shown, so it never slows the first screen
+if (document.readyState === "complete") setTimeout(music.load, 800); else window.addEventListener("load", () => setTimeout(music.load, 800));
+
+$("#snd").addEventListener("click", () => { const m = sfx.toggle(); m ? music.pause() : music.resume(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
 document.querySelectorAll("main a").forEach(a => a.addEventListener("click", () => sfx.tap()));
 
 /* open the envelope */
@@ -585,6 +630,7 @@ async function openInvite(){
   if (opened) return; opened = true;
   const intro = $("#intro"), card = $("#card");
   $("#snd").classList.add("show");
+  music.start();
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { sfx.bell(); showInvitation(); return; }
   if (navigator.vibrate) navigator.vibrate(25);
 
@@ -611,7 +657,7 @@ async function openInvite(){
   const sc = Math.min(1.3, (innerWidth - 48) / base.width);
   [".env-back", ".env-front", ".flap-back", ".flap-front", ".seal"].forEach(sel =>
     anim($(sel), [{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: "ease" }));
-  petals(30);
+  petals(24);
   sfx.bell();
   await anim(card, [{ transform: `translateY(${rise}px)` }, { transform: `translateY(${ty}px) scale(${sc})` }], { duration: 850, easing: "cubic-bezier(.45,0,.2,1)" });
   await wait(450);
