@@ -70,6 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro-frame i:nth-child(4){bottom:0;right:0;transform:scale(-1,-1)}
 .intro-frame svg{width:100%;height:100%;display:block}
 .intro-om,.intro-to,.tap-hint{position:relative;text-align:center;transition:opacity .5s ease}
+.fonts-wait .intro-om,.fonts-wait .intro-to,.fonts-wait .tap-hint{opacity:0;animation:none}
 .intro-om{font-weight:500;color:var(--gold-bright);font-size:15px;margin-bottom:12px}
 .intro-to{font-weight:600;color:var(--cream);font-size:24px;line-height:1.45;margin-bottom:30px}
 .intro-to span{display:block;font-weight:400;font-size:14px;color:var(--gold-bright)}
@@ -83,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .flap{will-change:transform;position:absolute;inset:0;transform-origin:50% 0;-webkit-clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);clip-path:polygon(0.00% 0.00%,0.54% 6.16%,1.95% 12.32%,3.90% 18.48%,6.51% 23.75%,8.89% 28.15%,9.33% 29.91%,12.36% 30.21%,13.67% 34.02%,18.22% 38.42%,22.13% 43.40%,26.03% 47.21%,32.54% 51.03%,37.74% 56.60%,41.65% 60.70%,44.47% 62.46%,47.29% 63.05%,50.11% 63.34%,52.71% 63.05%,55.53% 62.46%,58.35% 60.70%,62.26% 56.60%,67.46% 51.03%,73.97% 47.21%,77.87% 43.40%,81.78% 38.42%,86.33% 34.02%,87.64% 30.21%,90.67% 29.91%,91.11% 28.15%,93.49% 23.75%,96.10% 18.48%,98.05% 12.32%,99.46% 6.16%,100.00% 0.00%);background:url(/wedding-invitation/env.jpg) 0 0/100% 100%}
 .flap-front{z-index:4}
 .flap-back{z-index:1;transform:scaleY(0);background:linear-gradient(rgba(70,40,20,.16),rgba(70,40,20,.06)),url(/wedding-invitation/env.jpg) 0 0/100% 100%}
-.seal{position:absolute;left:50.33%;top:69.8%;z-index:6;width:19.52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 3px 4px rgba(40,0,0,.35));animation:pulse 2.2s ease-in-out infinite}
+.seal{will-change:transform;position:absolute;left:50.33%;top:69.8%;z-index:6;width:19.52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;filter:drop-shadow(0 3px 4px rgba(40,0,0,.35));animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.05)}}
 .seal-half{position:absolute;inset:0;background:url(/wedding-invitation/seal.jpg) 0 0/100% 100%;
   -webkit-mask-image:radial-gradient(circle closest-side,#000 88%,transparent 95%);mask-image:radial-gradient(circle closest-side,#000 88%,transparent 95%);
@@ -239,7 +240,8 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 }
 </style>
 </head>
-<body class="locked">
+<body class="locked fonts-wait">
+<script>(function(){var b=document.body,d=function(){b.classList.remove("fonts-wait")};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(d);setTimeout(d,1500)}else d()})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -458,14 +460,15 @@ function petals(n){
 const sfx = (() => {
   let ac = null, bus = null, master = null, muted = false;
   const LEVEL = .85;
-  const ctx = () => {
+  // build the audio engine ahead of time (it takes a moment); the tap then only has to resume it
+  const init = () => {
     if (!ac) {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
       ac = new A();
       const comp = ac.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
       master = ac.createGain(); master.gain.value = LEVEL;
       // soft hall reverb so everything rings like a wedding hall
-      const len = Math.floor(ac.sampleRate * 2.4), ir = ac.createBuffer(2, len, ac.sampleRate);
+      const len = Math.floor(ac.sampleRate * 1.8), ir = ac.createBuffer(2, len, ac.sampleRate);
       for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
       const verb = ac.createConvolver(); verb.buffer = ir;
       const wet = ac.createGain(); wet.gain.value = .3;
@@ -473,9 +476,9 @@ const sfx = (() => {
       bus.connect(master); bus.connect(verb); verb.connect(wet); wet.connect(master);
       master.connect(comp); comp.connect(ac.destination);
     }
-    if (ac.state === "suspended") ac.resume();
     return ac;
   };
+  const ctx = () => { const c = init(); if (c && c.state === "suspended") c.resume(); return c; };
   const decay = (g, t, vol, dur, attack = .004) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + dur); };
 
   // santoor-like plucked string
@@ -542,6 +545,8 @@ const sfx = (() => {
   return {
     get muted(){ return muted; },
     context(){ return ctx(); },
+    warm(){ try { init(); } catch (e) {} },
+    engine(){ return init(); },
     toggle(){ muted = !muted; if (master) master.gain.value = muted ? 0 : LEVEL; return muted; },
     // seal opens: a bright little bell
     crack(){ play((c, t) => { bell(c, 2349.32, t, .1, 1.6); pluck(c, 1174.66, t + .03, .1, 1); }); },
@@ -568,27 +573,41 @@ const sfx = (() => {
   };
 })();
 /* wedding song: "Timi Ra Ma" as background audio only (no video).
-   song.mp3 is trimmed to start at 1:14.8; it stays silent for 3.2 s while the envelope opens,
-   so guests hear it from 1:18, gently faded in. Loops quietly. */
+   song.mp3 is trimmed to start at 1:12.8; it stays silent for 5.2 s, until the opening sounds finish,
+   so guests hear it from 1:18, gently faded in, softly under everything else. Loops quietly. */
 const music = (() => {
-  const SRC = "/wedding-invitation/song.mp3", LEVEL = .8, AUDIBLE_AFTER = 3200;
+  const SRC = "/wedding-invitation/song.mp3", LEVEL = .42, AUDIBLE_AFTER = 5200;
   let a = null, g = null, paused = false, started = false;
   return {
+    // prepare and start buffering the song while the envelope screen is showing
+    warm(){
+      if (!SRC || a) return;
+      a = new Audio(SRC); a.preload = "auto"; a.loop = true; a.setAttribute("playsinline", "");
+      try { const c = sfx.engine(); if (c) { const node = c.createMediaElementSource(a); g = c.createGain(); g.gain.value = 0; node.connect(g); g.connect(c.destination); } } catch (e) { g = null; }
+      if (!g) a.volume = 0;
+      a.load();
+    },
     start(){
       if (!SRC || started) return; started = true;
-      a = new Audio(SRC); a.preload = "auto"; a.loop = true; a.setAttribute("playsinline", "");
-      try { const c = sfx.context(); if (c) { const node = c.createMediaElementSource(a); g = c.createGain(); g.gain.value = 0; node.connect(g); g.connect(c.destination); } } catch (e) { g = null; }
-      if (!g) a.volume = 0;
+      if (!a) this.warm();
+      sfx.context();
       a.play().catch(() => {});
       setTimeout(() => {
         if (paused) return;
-        if (g) { const t = g.context.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(LEVEL, t + 1.6); }
+        if (g) { const t = g.context.currentTime; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(LEVEL, t + 2.2); }
         else { let v = 0; const iv = setInterval(() => { v += .05; a.volume = Math.min(v, LEVEL); if (v >= LEVEL) clearInterval(iv); }, 80); }
       }, AUDIBLE_AFTER);
     },
     pause(){ paused = true; if (a) a.pause(); },
     resume(){ paused = false; if (a) { if (g) g.gain.value = LEVEL; else a.volume = LEVEL; a.play().catch(() => {}); } }
   };
+})();
+
+// get sounds and song ready in the background once the envelope screen has loaded
+(() => {
+  const later = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
+  const idle = () => later(() => { sfx.warm(); later(() => music.warm()); });   // two small steps, not one big one
+  if (document.readyState === "complete") setTimeout(idle, 600); else addEventListener("load", () => setTimeout(idle, 600));
 })();
 
 $("#snd").addEventListener("click", () => { const m = sfx.toggle(); m ? music.pause() : music.resume(); $("#snd").classList.toggle("muted", m); $("#snd").setAttribute("aria-label", m ? "आवाज खोल्नुहोस् (Unmute)" : "आवाज बन्द गर्नुहोस् (Mute)"); if (!m) sfx.tap(); });
