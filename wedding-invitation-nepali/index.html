@@ -10,7 +10,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="सादर-निमन्त्रणा | सृष्टि र अनमोलको शुभविवाह" />
 <meta property="og:description" content="शुभविवाह · २०८३ फाल्गुण ३ गते, सोमबार · पोखरा ईभेन्ट सेन्टर, पोखरा" />
-<meta property="og:url" content="https://wedding-invitation-nepali.ajargurung.me/" />
+<meta property="og:url" content="https://ajargurung.me/wedding-invitation-nepali" />
 <meta property="og:locale" content="ne_NP" />
 <meta property="og:image" content="https://ajargurung.me/wedding-invitation/preview-nepali.jpg" />
 <meta property="og:image:secure_url" content="https://ajargurung.me/wedding-invitation/preview-nepali.jpg" />
@@ -146,7 +146,6 @@ main::after{inset:12px;border:.5px solid var(--line)}
 
 h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .sub{font-weight:500;font-size:14.5px;color:var(--gold-text);margin-top:4px}
-.en{font-family:var(--en);font-style:italic;font-weight:500;color:var(--muted);letter-spacing:.2px}
 
 @supports not (aspect-ratio:1/1){
   .corner{height:clamp(65.6px,20.6vw,97.5px)}
@@ -166,14 +165,13 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .title{font-weight:700;color:var(--maroon);font-size:clamp(27px,4.6vh,36px);line-height:1.3}
 .honor{font-weight:500;color:var(--gold-text);font-size:clamp(13px,1.9vh,15px);margin-top:clamp(8px,1.6vh,14px)}
 .name{font-weight:700;color:var(--maroon);font-size:clamp(26px,4.4vh,36px);line-height:1.25}
-.en-name{font-family:var(--en);font-style:italic;font-weight:500;color:var(--gold-text);font-size:clamp(16px,2.5vh,20px);letter-spacing:.4px}
 .and{font-weight:500;color:var(--gold);font-size:clamp(16px,2.4vh,20px);margin-top:clamp(4px,1vh,8px)}
 .shubh{font-weight:700;color:var(--crimson);font-size:clamp(26px,4.2vh,34px);line-height:1.3}
 .date{font-weight:600;color:var(--ink);font-size:clamp(16px,2.4vh,19px);margin-top:.4vh}
-.en-date{font-size:clamp(15px,2.2vh,18px)}
 .place{font-weight:400;color:var(--muted);font-size:clamp(13.5px,1.9vh,15px)}
 .arrow{position:absolute;left:50%;bottom:clamp(20px,3vh,30px);transform:translateX(-50%)}
 .arrow svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.8s ease-in-out infinite}
+@media (max-height:600px){.hero{padding-top:28px;padding-bottom:50px}.arrow{bottom:10px}.arrow svg{width:24px;height:24px}}
 @keyframes nudge{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
 
 /* formal invitation */
@@ -182,10 +180,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .letter .addr{font-size:14.5px;line-height:1.75;color:var(--muted)}
 .letter .ko{font-weight:600;color:var(--gold-text);margin:10px 0}
 .letter .big{font-weight:700;font-size:28px;color:var(--crimson);margin:10px 0 4px}
-.letter .note{font-family:var(--en);font-style:italic;font-weight:500;font-size:18px;line-height:1.6;color:var(--muted)}
-.letter .note-name{font-family:var(--en);font-weight:500;font-size:25px;line-height:1.35;color:var(--maroon);letter-spacing:.3px;margin-top:8px}
-.letter .note-with{font-family:var(--en);font-style:italic;font-weight:500;font-size:18px;color:var(--gold-text);margin-top:6px}
-.letter .note-parents{font-family:var(--en);font-style:italic;font-weight:500;font-size:16px;line-height:1.5;color:var(--muted);margin-bottom:10px}
 .letter .orn{margin:28px auto 22px}
 
 /* countdown */
@@ -200,7 +194,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .rows{margin-top:22px;display:flex;flex-direction:column;gap:16px}
 .row b{display:block;font-weight:500;font-size:14px;color:var(--gold-text)}
 .row span{display:block;font-weight:500;font-size:17px;line-height:1.6;color:var(--ink)}
-.row .en{display:block;font-size:16px;font-weight:500}
 .row a,.blk a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:26px;padding:14px 24px 5px;line-height:1.5;border-radius:999px;
   background:var(--maroon);color:var(--cream);border:1px solid var(--gold);text-decoration:none;font-weight:500;font-size:15.5px}
@@ -210,7 +203,6 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 /* request */
 .request{margin:0 auto;max-width:330px;padding:18px 16px;border:1px solid var(--gold);outline:.5px solid var(--line);outline-offset:3px}
 .request p{font-weight:600;font-size:17px;line-height:1.6;color:var(--maroon)}
-.request .en{font-size:16.5px;margin-top:4px}
 
 /* hosts */
 .blk h3{font-weight:700;font-size:21px;color:var(--maroon)}
@@ -218,16 +210,14 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .hosts .orn:not(:first-child){margin:26px auto}
 
 /* RSVP contacts */
-.rsvp{font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:5px;padding-left:5px;color:var(--gold-text);margin-top:2px}
 .contacts{display:grid;grid-template-columns:1fr 1fr;margin:18px auto 0;max-width:320px}
 .blk a.contact{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;text-decoration:none}
 .contact + .contact{border-left:1px solid var(--line)}
 .c-np{font-weight:600;font-size:18px;line-height:1.45;color:var(--maroon)}
-.c-en{font-family:var(--en);font-style:italic;font-weight:500;font-size:16px;line-height:1.2;color:var(--gold-text)}
 .c-num{margin-top:8px;font-weight:500;font-size:16px;letter-spacing:.4px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:5px}
 
 /* balanced line breaks (no lonely last word) */
-.letter p,.addr,.note,.note-parents,.row span,.row .en,.request p,.blk p,.sub{text-wrap:balance}
+.letter p,.addr,.row span,.request p,.blk p,.sub{text-wrap:balance}
 
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
@@ -461,7 +451,7 @@ function petals(n){
 }
 
 /* wedding song: "Timi Ra Ma" as background audio only (no video, no other sounds).
-   song.mp3 is trimmed to start at 1:18 and begins the moment the envelope is tapped,
+   song.mp3 is trimmed to start at 1:16 and begins the moment the envelope is tapped,
    with a short fade-in. It is prepared in the background while the envelope shows. Loops quietly. */
 const music = (() => {
   const SRC = "/wedding-invitation/song.mp3", LEVEL = .42, FADE = 1.2;

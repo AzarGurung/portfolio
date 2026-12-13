@@ -174,6 +174,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 .place{font-weight:400;color:var(--muted);font-size:clamp(13.5px,1.9vh,15px)}
 .arrow{position:absolute;left:50%;bottom:clamp(20px,3vh,30px);transform:translateX(-50%)}
 .arrow svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.8s ease-in-out infinite}
+@media (max-height:600px){.hero{padding-top:28px;padding-bottom:50px}.arrow{bottom:10px}.arrow svg{width:24px;height:24px}}
 @keyframes nudge{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
 
 /* formal invitation */
@@ -471,7 +472,7 @@ function petals(n){
 }
 
 /* wedding song: "Timi Ra Ma" as background audio only (no video, no other sounds).
-   song.mp3 is trimmed to start at 1:18 and begins the moment the envelope is tapped,
+   song.mp3 is trimmed to start at 1:16 and begins the moment the envelope is tapped,
    with a short fade-in. It is prepared in the background while the envelope shows. Loops quietly. */
 const music = (() => {
   const SRC = "/wedding-invitation/song.mp3", LEVEL = .42, FADE = 1.2;
