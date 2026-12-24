@@ -69,6 +69,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro-frame i:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}
 .intro-frame i:nth-child(4){bottom:0;right:0;transform:scale(-1,-1)}
 .intro-frame svg{width:100%;height:100%;display:block}
+.ganesh{position:relative;display:block;width:clamp(54px,8.6vh,74px);height:clamp(57.6px,9.17vh,79px);margin-bottom:10px;transition:opacity .5s ease}
 .intro-om,.intro-to,.tap-hint{position:relative;text-align:center;transition:opacity .5s ease}
 .fonts-wait .intro-om,.fonts-wait .intro-to,.fonts-wait .tap-hint{opacity:0;animation:none}
 .intro-om{font-weight:500;color:var(--gold-bright);font-size:15px;margin-bottom:12px}
@@ -76,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .intro-to span{display:block;font-weight:400;font-size:14px;color:var(--gold-bright)}
 .tap-hint{margin-top:40px;font-family:var(--en);font-style:italic;font-size:21px;letter-spacing:1px;color:var(--cream);animation:blink 2.2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:.55}50%{opacity:1}}
-.opening .intro-om,.opening .intro-to,.opening .tap-hint{opacity:0;animation:none}
+.opening .ganesh,.opening .intro-om,.opening .intro-to,.opening .tap-hint{opacity:0;animation:none}
 
 .envelope{position:relative;width:min(86vw,360px);aspect-ratio:922/682;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .env-back{position:absolute;inset:0;border-radius:2px;background:linear-gradient(180deg,#b9ad94,#d8cdb5 35%,#e3d9c4);box-shadow:0 28px 50px -18px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25)}
@@ -277,6 +278,25 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
     </g></symbol>
     <linearGradient id="ornL" x1="0" x2="1"><stop offset="0" stop-color="#b8913f" stop-opacity="0"/><stop offset="1" stop-color="#b8913f"/></linearGradient>
     <linearGradient id="ornR" x1="0" x2="1"><stop offset="0" stop-color="#b8913f"/><stop offset="1" stop-color="#b8913f" stop-opacity="0"/></linearGradient>
+    <symbol id="ganesh" viewBox="0 0 120 128">
+      <g fill="none" stroke="#e8b35e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M41 43C41 30 53 27 60 11C67 27 79 30 79 43"/>
+        <path d="M38 46Q60 36 82 46"/>
+        <path d="M51 38C52 32 57 30 60 24C63 30 68 32 69 38" stroke-width="2"/>
+        <path d="M39 49C29 36 7 39 6 59C5 78 20 92 33 86C38 84 41 80 42 75"/>
+        <path d="M81 49C91 36 113 39 114 59C115 78 100 92 87 86C82 84 79 80 78 75"/>
+        <path d="M33 54C25 48 15 51 15 61C15 72 24 80 32 77" stroke-width="2"/>
+        <path d="M87 54C95 48 105 51 105 61C105 72 96 80 88 77" stroke-width="2"/>
+        <path d="M39 49C36 60 39 69 44 76C49 84 48 92 48 100C48 115 60 124 73 121C86 118 89 102 79 98C73 96 69 100 71 105"/>
+        <path d="M81 49C84 60 81 69 76 76C69 84 63 91 63 100C63 108 68 110 71 105"/>
+        <path d="M43 80C37 86 35 91 37 97C43 95 47 91 48 87" stroke-width="2.2"/>
+        <path d="M76 80C80 83 82 86 82 90C78 90 74 88 71 85" stroke-width="2.2"/>
+        <path d="M52 84Q58 87 65 84M50 92Q56 95 62 92M50 101Q56 102 62 100" stroke-width="1.8"/>
+        <path d="M53 50Q60 53 67 50M54 54.5Q60 57 66 54.5" stroke-width="1.8"/>
+        <path d="M44 60Q49 55 55 60M65 60Q71 55 76 60" stroke-width="2"/>
+      </g>
+      <g fill="#e8b35e"><circle cx="60" cy="6" r="3"/><path d="M60 58C63 62 63 66 60 68C57 66 57 62 60 58Z"/><path d="M45 64Q50 60 55 65Q49 68 45 64ZM75 64Q70 60 65 65Q71 68 75 64Z"/></g>
+    </symbol>
     <symbol id="orn" viewBox="0 0 200 16">
       <rect x="0" y="7.5" width="78" height="1" fill="url(#ornL)"/>
       <rect x="122" y="7.5" width="78" height="1" fill="url(#ornR)"/>
@@ -290,6 +310,7 @@ h2{font-weight:700;font-size:24px;color:var(--maroon);line-height:1.4}
 <!-- ================= ENVELOPE SCREEN ================= -->
 <div id="intro">
   <div class="intro-frame" aria-hidden="true"><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i><i><svg><use href="#frameCorner"/></svg></i></div>
+  <svg class="ganesh" aria-hidden="true"><use href="#ganesh"/></svg>
   <p class="intro-om">॥ ॐ श्री गणेशाय नमः ॥</p>
   <p class="intro-to" id="introTo">सादर-निमन्त्रणा</p>
 
